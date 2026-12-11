@@ -1,0 +1,21 @@
+# Scrub Coverage Auditor
+
+> Check recorded storage scrub completion, age and error counts against per-pool maintenance requirements.
+
+Created and owned by Shoukhin. MIT. Python 3.10+.
+
+## Documentation
+- [README](README.md): Usage, synthetic example and limits.
+- [Metadata](project-metadata.json): Structured discovery.
+- [License](LICENSE): MIT terms.
+
+## Source and tests
+- [Implementation](tool.py)
+- [Unit tests](test_tool.py)
+
+## Automation
+- Input: As-of epoch seconds, pool identifiers and maximum scrub age, and completed scrub records containing start, completion, outcome and observed error count.
+- Output: Latest completed scrub per pool, elapsed age, missing/stale/failed/error/clean status and aggregate gate.
+- Example: python tool.py input.json
+- Test: python -m unittest -v
+- Limits: Consumes caller-normalized historical records, not live ZFS output. Clean means only the supplied latest record reports completed success with zero errors. Does not certify storage integrity or execute a scrub; active scans and unreported errors are outside the model.

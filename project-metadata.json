@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "name": "scrub-coverage-auditor",
+  "title": "Scrub Coverage Auditor",
+  "summary": "Check recorded storage scrub completion, age and error counts against per-pool maintenance requirements.",
+  "collection": "UnlimitedBD Labs",
+  "attribution": "Created and owned by Shoukhin.",
+  "license": "MIT",
+  "language": "Python",
+  "runtime": "Python 3.10+",
+  "dependencies": "Python standard library",
+  "interface": {
+    "kind": "cli",
+    "example": "python tool.py input.json",
+    "inputs": "As-of epoch seconds, pool identifiers and maximum scrub age, and completed scrub records containing start, completion, outcome and observed error count.",
+    "outputs": "Latest completed scrub per pool, elapsed age, missing/stale/failed/error/clean status and aggregate gate.",
+    "documentation": "README.md",
+    "limitations": "Consumes caller-normalized historical records, not live ZFS output. Clean means only the supplied latest record reports completed success with zero errors. Does not certify storage integrity or execute a scrub; active scans and unreported errors are outside the model."
+  },
+  "source_files": [
+    "tool.py"
+  ],
+  "test_files": [
+    "test_tool.py"
+  ],
+  "test_command": "python -m unittest -v",
+  "topics": [
+    "storage",
+    "scrub",
+    "data-integrity",
+    "nas",
+    "maintenance",
+    "python",
+    "unlimitedbd-labs",
+    "automation",
+    "open-source",
+    "offline-tools"
+  ],
+  "hashtags": [
+    "#Storage",
+    "#Scrub",
+    "#DataIntegrity",
+    "#Nas",
+    "#Maintenance",
+    "#Python",
+    "#UnlimitedbdLabs",
+    "#Automation",
+    "#OpenSource",
+    "#OfflineTools"
+  ],
+  "discovery_text": "Check recorded storage scrub completion, age and error counts against per-pool maintenance requirements. Inputs: As-of epoch seconds, pool identifiers and maximum scrub age, and completed scrub records containing start, completion, outcome and observed error count. Outputs: Latest completed scrub per pool, elapsed age, missing/stale/failed/error/clean status and aggregate gate. Limits: Consumes caller-normalized historical records, not live ZFS output. Clean means only the supplied latest record reports completed success with zero errors. Does not certify storage integrity or execute a scrub; active scans and unreported errors are outside the model.",
+  "docs": {
+    "readme": "README.md",
+    "llms": "llms.txt"
+  },
+  "metadata_format": "UnlimitedBD Labs custom discovery metadata; not an execution authorization or standardized tool schema"
+}
